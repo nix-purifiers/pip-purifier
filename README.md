@@ -2,8 +2,7 @@
 
 pip-purifier keeps pip's development workflow on locked,
 Nix-resolved dependencies. Use the normal build and test commands in your
-working tree; building the project itself in the Nix sandbox is an
-optional next step.
+working tree.
 
 Where a project has a `pylock.toml` or a requirements file with `--hash`
 pins, pip-purifier locks those versions. They also constrain the
