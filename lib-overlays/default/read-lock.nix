@@ -195,6 +195,13 @@ in
       # pip's own lockfile (PEP 751). A copy outside `src` takes the place
       # of the one in `src`.
       pylock ? src + "/pylock.toml",
+      # The directory that the paths of the lockfile's inputs are read
+      # from, to check that the lockfile is current; `src` by default.
+      # Give the unfiltered directory when `src` is a filtered copy made
+      # during evaluation, such as a result of lib.fileset.toSource: a
+      # read-only evaluation, as `nix flake check --no-build` does, can
+      # compute the path of that copy but not read files from it.
+      inputsSrc ? src,
     }:
     let
       exists = lockData != null || builtins.pathExists lockFile;
@@ -221,7 +228,7 @@ in
         if rel == "pylock.toml" then
           pylock
         else if keys == [ ] then
-          src + "/${rel}"
+          inputsSrc + "/${rel}"
         else if rel == key then
           pathSources.${key}
         else
